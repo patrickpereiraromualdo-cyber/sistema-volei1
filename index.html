@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema do Vôlei RPG</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #22c55e;
+    }
+    .card {
+      background: #020617;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    button {
+      background: #22c55e;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #16a34a;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🏐 Sistema do Vôlei RPG</h1>
+
+<div class="card" id="stats"></div>
+
+<div class="card">
+  <h2>Missões do Dia</h2>
+  <ul>
+    <li>Agachamentos + panturrilha</li>
+    <li>Core (prancha + abdominal)</li>
+    <li>Visualizar ataque perfeito</li>
+  </ul>
+  <button onclick="complete()">Concluir Missões</button>
+</div>
+
+<div class="card" id="log"></div>
+
+<script>
+  let player = JSON.parse(localStorage.getItem("player")) || {
+    day: 1,
+    Estamina: 62,
+    Forca: 63,
+    Impulso: 58,
+    Velocidade: 60,
+    Tecnica: 55,
+    Mental: 70
+  };
+
+  function render() {
+    document.getElementById("stats").innerHTML = `
+      <h2>Dia ${player.day}</h2>
+      Estamina: ${player.Estamina}<br>
+      Força: ${player.Forca}<br>
+      Impulso: ${player.Impulso}<br>
+      Velocidade: ${player.Velocidade}<br>
+      Técnica: ${player.Tecnica}<br>
+      Mental: ${player.Mental}
+    `;
+  }
+
+  function complete() {
+    player.day++;
+    player.Estamina++;
+    player.Forca++;
+    player.Impulso++;
+    player.Tecnica++;
+    player.Mental++;
+    localStorage.setItem("player", JSON.stringify(player));
+    document.getElementById("log").innerText = "Missões concluídas. Status aumentaram.";
+    render();
+  }
+
+  render();
+</script>
+
+</body>
+</html>
